@@ -1,0 +1,1224 @@
+/* ==========================================================================
+   1. Global Styles & Resets
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.syne-mono-regular {
+    font-family: "Syne Mono", monospace;
+    font-weight: 400;
+    font-style: normal;
+}
+
+body {
+    height: auto; /* تم التغيير التلقائي ليتناسب مع المحتوى بدلاً من الرقم الثابت الضخم */
+    background-color: #0F172A;
+    font-family: 'Outfit', sans-serif;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+}
+
+p {
+    font-weight: 400;
+}
+
+/* تصحيح الخطأ الإملائي هنا من conatiner إلى container */
+.conatiner,
+.container-for-photos-page3,
+.container-for-photos-page4 {
+    width: 80%;
+    margin: auto;
+}
+
+/* الأقسام المشتركة */
+.page2,
+.page3,
+.page4 {
+    min-height: 100vh;
+    width: 100%;
+    text-align: center;
+    padding: 60px 0;
+    position: relative;
+    clear: both; /* يمنع تداخل الصفحات بسبب الفلوت */
+}
+
+.page2,
+.page4 {
+    background-color: #1E293B;
+}
+
+.page3 {
+    background-color: #0F172A;
+}
+
+/* الخطوط التزيينية تحت العناوين */
+.underLine,
+.underLine-page4 {
+    width: 100px;
+    height: 2px;
+    background-color: #38BDF8;
+    margin: auto;
+    margin-bottom: 60px;
+}
+
+/* ==========================================================================
+   2. Navigation Bar & Header
+   ========================================================================== */
+.bar {
+    position: fixed;
+    width: 100%;
+    height: 50px;
+    background-color: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid #38BDF8;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    overflow: visible;
+}
+
+.home-icon {
+    float: left;
+    margin-top: 11px;
+    margin-left: 20px;
+    color: #38BDF8;
+}
+
+.head-bar li {
+    display: inline-block;
+    margin: 10px;
+    float: right;
+    list-style: none;
+    position: relative;
+    padding: 5px 0px;
+}
+
+.head-bar li a {
+    text-decoration: none;
+    color: #F8FAFC;
+    position: relative;
+    padding: 3px 3px;
+}
+
+.head-bar li a:hover {
+    color: #38BDF8;
+}
+
+.head-bar li a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    transition: 0.5s;
+}
+
+.head-bar li a:hover::after {
+    width: 100%;
+    background-color: #38BDF8;
+}
+
+/* Dropdown menu (Blog) */
+.drop-down {
+    position: relative;
+}
+
+.div-blog {
+    position: absolute;
+    background-color: #334155;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    visibility: hidden;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.drop-down:hover .div-blog {
+    visibility: visible;
+}
+
+.home-blog li a {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 5px;
+    color: #F8FAFC;
+}
+
+/* Search Box */
+.search-box {
+    position: relative;
+    display: inline-block;
+}
+
+.search {
+    height: 30px;
+    width: 200px;
+    border-radius: 15px;
+    border: 1px solid #475569;
+    background-color: #F8FAFC;
+    padding-left: 35px;
+    outline: none;
+    margin-top: 5px;
+    margin-left: 20px;
+    padding-bottom: 5px;
+    color: #0F172A;
+}
+
+.search-box i {
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #38BDF8;
+    pointer-events: none;
+    padding-top: 2px;
+}
+
+/* ==========================================================================
+   3. Page 1: Home Section
+   ========================================================================== */
+.home {
+    width: 100%;
+    height: 100vh;
+    background-color: #0F172A;
+    position: relative;
+}
+
+.home-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.4);
+}
+
+.home-parent {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 1;
+    width: 75%;
+}
+
+.home-title1 {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: #F8FAFC;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.home-p {
+    letter-spacing: 1px;
+    margin: 20px 0;
+    color: #CBD5E1;
+    line-height: 1.7;
+}
+
+.home-button {
+    border-radius: 7px;
+    cursor: pointer;
+    border: none;
+    height: 40px;
+    font-size: 16px;
+    margin-left: 10px;
+    padding: 5px 25px;
+    transition: 0.3s;
+}
+
+.home-button:hover {
+    opacity: 0.6;
+}
+
+.btn1 {
+    background-color: #F8FAFC;
+    color: #0F172A;
+}
+
+.btn2 {
+    background-color: #38BDF8;
+    color: white;
+}
+
+/* ==========================================================================
+   4. Page 2: Features Section
+   ========================================================================== */
+.title-page2,
+.title-page4 {
+    color: #F8FAFC;
+    font-size: 36px;
+}
+
+.perfume-parent {
+    overflow: auto;
+    position: relative;
+    padding: 20px 0;
+}
+
+.page2-div {
+    width: 30%;
+    height: 240px;
+    background-color: #334155;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    text-align: center;
+    float: left;
+    position: relative;
+    padding: 20px;
+    padding-top: 5px;
+    transition: all 0.3s ease-in-out; 
+}
+
+.div2 {
+    margin: 0 5%;
+}
+
+.page2-div h2 {
+    color: #F8FAFC;
+    margin: 10px 0;
+    font-size: 22px;
+}
+
+.page2-div p {
+    color: #CBD5E1;
+    text-transform: capitalize;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.page2 a {
+    color: #38BDF8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.page2 a:hover {
+    color: #F8FAFC;
+}
+
+.page2-div::after {
+    content: "";
+    width: 0;
+    height: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(56, 189, 248, 0.05);
+    z-index: 1;
+    transition: 0.5s;
+    pointer-events: none; 
+}
+
+.page2-div i {
+    font-size: 40px;          
+    color: #38BDF8;          
+    margin-top: 10px;         
+    display: inline-block;  
+}
+
+.page2-div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+.page2-div:hover::after {
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   5. Page 3: Our Space Section (معرض الصور)
+   ========================================================================== */
+.parent1-page3,
+.page3-parent2 {
+    overflow: auto;
+
+}
+
+.image-row1-page3,
+.image-row2-page3 {
+    float: left;
+    width: 30%;
+    height: 250px;
+    margin-bottom: 50px;
+    position: relative;
+    padding: 20px 0;
+}
+
+.item2,
+.item5 {
+    margin: 0 5%;
+}
+
+.image-row1-page3 img,
+.image-row2-page3 img {
+    height: 100%;
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background-color: rgba(15, 23, 42, 0.85);
+    border-radius: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease-in-out;
+}
+
+.image-row1-page3:hover .overlay,
+.image-row2-page3:hover .overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.page3-hero {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+}
+
+.title-photos {
+    color: #38BDF8;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: capitalize;
+}
+
+.p-photos {
+    color: #CBD5E1;
+    font-size: 15px;
+    margin-bottom: 15px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.overlay a {
+    height: 35px;
+    width: 35px;
+    background-color: #38BDF8;
+    color: white;
+    display: inline-block;
+    line-height: 35px;
+    text-align: center;
+    margin: 0 4px;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.overlay a:hover {
+    background-color: #F8FAFC;
+    color: #0F172A;
+}
+
+/* ==========================================================================
+   6. Page 4: Team / Products Section
+   ========================================================================== */
+.parent1-page4,
+.parent2-page4 {
+    overflow: auto;
+    padding: 20px 0;
+}
+
+.image-row1-page4,
+.image-row2-page4 {
+    width: 30%;
+    float: left;
+    height: 200px; /* تم توحيد الطول بناءً على التحديثات الخاصة بك */
+    background-color: #334155;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    margin-bottom: 50px;
+    position: relative;
+    padding: 20px 0;
+    transition: all 0.3s ease-in-out; 
+}    
+
+.im2,
+.im5 {
+    margin: 0 5%;
+}
+
+.image-row1-page4::after,
+.image-row2-page4::after {
+    content: "";
+    position: absolute;
+    height: 0%;
+    width: 0%;
+    top: 0;
+    left: 0;
+    background-color: rgba(56, 189, 248, 0.05);
+    transition: 0.5s;
+    pointer-events: none; 
+}
+
+.image-row1-page4:hover,
+.image-row2-page4:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+.image-row1-page4:hover::after,
+.image-row2-page4:hover::after {
+    width: 100%;
+    height: 100%;
+}
+
+.team-image {
+    width: 100%;
+    margin: auto;
+}
+
+.team-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.info-photos-perfume {
+    position: relative;
+    padding-left: 60px;
+}
+
+.info-photos-perfume i {
+    position: absolute;
+    left: 10px;
+    top: 5px;
+    width: 30px;      
+    text-align: center;
+    font-size: 28px;
+    color: #38BDF8;
+}
+
+/* ==========================================================================
+   7. Page 5: Features Detail Section
+   ========================================================================== */
+.page5 {
+    width: 100%;
+    height: 100vh;
+    overflow: auto;
+    position: relative;
+    clear: both;
+}
+
+.why {
+    margin-left: 80px;
+    width: 50%;
+}
+
+.page5-photo {
+    position: absolute;
+    height: 80%;
+    width: 350px;
+    margin-right: 150px;
+    top: 0;
+    right: 0;
+    margin-top: 20px;
+}
+
+.page5-photo img {
+    width: 350px;
+    height: 80%;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+.page5-parent {
+    position: absolute;
+    top: 82%;         
+    left: 50%;        
+    transform: translateX(-50%); 
+    width: 120px;   
+    overflow: auto;  
+}
+
+.circle {
+    overflow: auto;
+}
+
+.circle div {
+    float: right;
+    width: 25%;
+    height: 25px;
+    border-radius: 50%;
+    margin-top: 5px;
+    background-color: #CBD5E1;
+    transition: 0.3s;
+}
+
+.c-div {
+    margin: 0 12.5%;
+}
+
+.page5-underLine {
+    background-color: #38BDF8;
+    height: 2px;
+    width: 100px;
+    margin-top: 5px;
+    margin-bottom: 30px;
+}
+
+.page5 i {
+    color: #38BDF8;
+    margin-left: 10px;
+    margin-bottom: 20px;
+}
+
+.page5 h1 {
+    color: #38BDF8;
+}
+
+.page5 p {
+    color: antiquewhite;
+    margin-bottom: 40px;
+    font-size: 15px;
+}
+
+.circle .l-div {
+    background-color: #38BDF8;
+}
+
+.f-div:hover, .c-div:hover {
+    background-color: #38BDF8;
+}
+
+/* ==========================================================================
+   8. Page 6: Statistics (Parallax) Section
+   ========================================================================== */
+.page6 {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    clear: both;
+}
+
+.center {
+    position: relative;
+    top: 25%;
+    height: 50vh;
+    width: 100%;
+    background-image: url(../images/one.jpg); 
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: 80%;
+}
+
+.over {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.75); 
+}
+
+.page6 .container {
+    width: 80%;
+    margin: auto;
+    overflow: auto;
+}
+
+.page6-info {
+    float: right;
+    width: 20%;
+    margin-right: 4%;
+    padding-top: 150px;
+    text-align: center;
+}
+
+.page6-info i {
+    font-size: 32px;
+    color: #38BDF8;
+    margin-bottom: 10px;
+}
+
+.page6-info h2 {
+    font-size: 28px;
+    margin: 10px 0;
+    color: #fff;
+}
+
+.page6-info p {
+    color: #cbd5e1;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   9. Page 7: Pricing Section
+   ========================================================================== */
+.page7 {
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    background: #0f172a;
+    padding-top: 60px;
+    clear: both;
+}
+.page7-parent{
+    margin: auto;
+    width: 80%;
+}
+
+.page7-title {
+    color: #fff;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.page7-underline {
+    background-color: #38BDF8;
+    height: 3px;
+    width: 120px;
+    margin: auto;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   9. Page 7: Pricing Section (تعديل الـ Hover)
+   ========================================================================== */
+.pricing-card {
+    float: left;
+    width: 30%;
+    height: 380px;
+    padding: 20px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    border-radius: 12px;
+    position: relative;
+    /* 👇 إضافة الـ transition هنا عشان الكارت نفسه يتحرك بنعومة */
+    transition: all 0.3s ease-in-out; 
+}
+
+/* 👇 تأثير الـ Hover الموحد للموقع: يرفع الكارت ويعطيه إضاءة زرقاء */
+.pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+}
+
+.sc {
+    margin: 0 5%; 
+}
+
+.page7 h4 {
+    color: #fff;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.page7 li {
+    list-style-type: none;
+    margin: 10px 0;
+    color: #cbd5e1;
+}
+
+.ci {
+    padding-top: 18px;
+    border: 2px solid #38BDF8;
+    margin: 15px auto;
+    text-align: center;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    color: #fff;
+}
+
+.ci h2 {
+    margin: 0;
+    color: #38BDF8;
+}
+
+.page7 button {
+    padding: 8px 15px;
+    border: none;
+    background: #38BDF8;
+    color: #0f172a;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 30px;
+    width: 150px;
+}
+
+.page7 button:hover {
+    background: #0ea5e9;
+    color: #fff;
+}
+
+/* الكارت المميز (العرض الأوسط مثلاً) */
+.la {
+    background: #38BDF8;
+    color: #0f172a;
+}
+
+.la li, .la p, .la h2, .la h4 {
+    color: #0f172a;
+    border: none;
+}
+
+.la .ci {
+    border: 2px solid #0f172a;
+}
+
+.la button {
+    background: #0f172a;
+    color: #38BDF8;
+}
+
+/* طبقة الإضاءة الخلفية الشفافة عند الـ Hover للكروت العادية */
+.pricing-card::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 0;
+    top: 0;
+    left: 0;
+    pointer-events: none; 
+    background-color: rgba(56, 189, 248, 0.03); /* إضاءة خفيفة جداً */
+    transition: 0.4s ease-in-out;
+}
+
+/* طبقة الـ Hover للكارت المميز المتلون بالأزرق */
+.la::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 0;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-color: rgba(30, 41, 59, 0.1); /* تظليل خفيف بدل الـ 0.7 القديم عشان الكلام يفضل واضح */
+    transition: 0.4s ease-in-out;
+}
+
+/* تمدد الطبقة الداخلية لتغطي الكارت بالكامل عند الـ Hover */
+.pricing-card:hover::after {
+    height: 100%;
+}
+
+/* ==========================================================================
+   10. Page 8: Testimonials Section
+   ========================================================================== */
+.page8 {
+    width: 100%;
+    height: 100vh;
+    clear: both;
+}
+
+.page8-center {
+    height: 50%;
+    width: 100%;
+    background-image: url(../images/idea.jpeg);
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+    position: relative;
+    top: 25%;
+} 
+
+.page8 .parent {
+    top: 30%;
+    position: relative;
+    width: 80%;
+    margin: auto;
+}
+
+.page8-info, .page8-info2 {
+    float: left;
+    width: 45%;
+    overflow: auto;
+}
+
+.page8-info2 {
+    margin-left: 10%;
+}
+
+.div-photo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    float: left; 
+    border: 2px solid #38BDF8; 
+}
+
+.div-photo.one {
+    background-image: url(../images/mostafa.jpeg);
+    background-position: right;
+}
+
+.div-photo.two {
+    background-image: url(../images/vicky-hladynets-C8Ta0gwPbQg-unsplash.jpg);
+    background-position: right;
+}
+
+.info-text {
+    margin-left: 115px;   
+}
+
+.page8-info p, .page8-info2 p {
+    clear: both;
+    padding-top: 30px;
+    color: #F8FAFC;
+}
+
+.over8 {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.75); 
+}
+
+.info-text h2 {
+    color: #F8FAFC;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.info-text h4 {
+    color: #38BDF8; 
+    font-size: 14px;
+    font-weight: 400;
+    margin-top: 3px;
+}
+
+/* ==========================================================================
+   11. Page 9: Grid/Card Gallery Section
+   ========================================================================== */
+.page9 {
+    background-color: #1E293B; 
+    padding: 60px 0;
+    text-align: center;
+    width: 100%;
+    clear: both;
+}
+
+.page9-main-title {
+    color: #F8FAFC;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.page9-main-underline {
+    width: 100px;
+    height: 2px;
+    background-color: #38BDF8;
+    margin: auto;
+    margin-bottom: 50px;
+}
+
+.container9 {
+    width: 80%;
+    margin: auto;
+    background-color: transparent; 
+}
+
+.parent9 {
+    overflow: auto; 
+    padding: 20px 0; 
+}
+
+.card {
+    float: left;
+    width: 30%; 
+    margin-left: 2.5%; 
+    background-color: #334155; 
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+    overflow: hidden; 
+    transition: all 0.3s ease-in-out; 
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 0;
+    top: 0;
+    left: 0;
+    pointer-events: none; 
+    background-color: rgba(30, 41, 59, 0.4);
+    transition: 0.5s;
+}
+
+.card:hover::after {
+    height: 100%;
+    width: 100%;
+}
+
+.p1 {
+    width: 100%; 
+    max-width: 300px;
+    height: 200px;
+    background-color: #5b5f67;
+    margin: auto;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.p1 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.icons {
+    position: absolute;
+    right: 0px; 
+    top: 0px;   
+    background-color: #0f172a;
+    padding: 8px 6px; 
+    border-radius: 6px;
+    z-index: 10;
+}
+
+.icons a {
+    text-decoration: none;
+    color: #38BDF8;
+    font-size: 16px; 
+    display: block;
+    height: 40px;
+    width: 32px;
+    text-align: center;
+}
+
+.icons i {
+    line-height: 40px;
+}
+
+.info-page9 h2 {
+    margin-top: 15px;
+    font-size: 22px;
+    color: #F8FAFC; 
+}
+
+.info-page9 p {
+    color: #CBD5E1; 
+    font-size: 14px;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.overlay9 {
+    border-radius: 2px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.6); 
+    z-index: 1; 
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.card:hover .overlay9 {
+    visibility: visible;
+}
+
+/* ==========================================================================
+   12. Page 10: Blog / News Section
+   ========================================================================== */
+.page10 {
+    background-color: #0F172A;
+    padding: 80px 0;
+    text-align: center;
+    clear: both;
+}
+
+.page10-title {
+    color: #F8FAFC;
+    font-size: 40px;
+    text-transform: capitalize;
+    margin-bottom: 15px;
+}
+
+.underline-page10 {
+    width: 90px;
+    height: 4px;
+    background-color: #38BDF8;
+    margin: auto;
+    border-radius: 10px;
+    margin-bottom: 60px;
+}
+
+/* تصحيح النسبة المئوية هنا width: 87% */
+.container10 {
+    width: 87%;
+    margin: auto;
+}
+
+.parent10 {
+    overflow: auto;
+    padding: 20px 0;
+}
+
+.card10 {
+    float: left;
+    width: 32%;
+    margin-left: 1%;
+    background-color: #1E293B;
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid #334155;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease-in-out; 
+}
+
+.card10:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+.card10::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 0;
+    top: 0;
+    left: 0;
+    background-color: rgba(6, 164, 232, 0.2);
+    border-radius: 15px;
+    transition: 0.5s;
+    pointer-events: none; 
+    z-index: 1;
+}
+
+.card10:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+.photo10 {
+    width: 100%;
+    height: 220px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.photo10 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info10 {
+    text-align: center;
+    color: #94A3B8;
+    line-height: 28px;
+}
+
+.info10 i {
+    color: #38BDF8;
+    margin-left: 10px;
+}
+
+.info10 h2 {
+    color: #F8FAFC;
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+.info10 p {
+    color: #CBD5E1;
+    margin-bottom: 20px;
+}
+
+.info10 a {
+    text-decoration: none;
+    color: #38BDF8;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.info10 a:hover {
+    color: #7DD3FC;
+}
+
+/* ==========================================================================
+   13. Footer Section
+   ========================================================================== */
+.footer {
+    background-color: #0F172A; 
+    border-top: 1px solid #1E293B; 
+    text-align: center;
+    padding: 60px 0 40px 0;
+    width: 100%;
+    clear: both; 
+}
+
+.footer img {
+    width: 180px;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid #334155;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.social {
+    margin-bottom: 25px;
+}
+
+.social i {
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+    border-radius: 50%;
+    background-color: #1E293B; 
+    color: #38BDF8; 
+    border: 1px solid #334155;
+    font-size: 18px;
+    margin: 0 6px;
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.social i:hover {
+    background-color: #38BDF8; 
+    color: #0F172A; 
+}
+
+.footer p {
+    font-size: 13px;
+    color: #64748B; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    word-spacing: 2px;
+}
+
+.footer p span {
+    color: #38BDF8;
+    font-weight: 600;
+}
